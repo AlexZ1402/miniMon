@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MiniMon
+GenericName=System Monitor
+Comment=Tiny real-time process and load monitor
+Exec=minimon
+Icon=minimon
+Terminal=false
+Categories=System;Monitor;
+X-AppImage-Version=0.7b
+StartupWMClass=MiniMon
