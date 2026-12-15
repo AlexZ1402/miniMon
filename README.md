@@ -14,12 +14,21 @@ Version: **0.7b** · Lizenz: **MIT** (komplett Open Source)
 Unter [**Releases**](../../releases/latest) findest du:
 - `MiniMon-0.7b-x86_64.AppImage`: zum direkten Starten
 - `miniMon-0.7b-source.tar.gz`: der Quellcode
+- `MiniMon-0.7b-win-x64_test.exe`: Windows-Testversion (siehe unten)
 
 ```sh
 chmod +x MiniMon-0.7b-x86_64.AppImage
 ./MiniMon-0.7b-x86_64.AppImage        # oder mit -t: immer im Vordergrund
 ```
 Fehlt auf dem System FUSE, startest du es mit `--appimage-extract-and-run`.
+
+### Windows (x64) – Testversion
+`MiniMon-0.7b-win-x64_test.exe` ist eine einzelne EXE ohne Installation (ca. 340 KB) für Windows 10 und 11.
+Sie ist eine eigene Umsetzung mit der Windows-API ([src/minimon_win.c](src/minimon_win.c)) und hat dieselbe Oberfläche und Bedienung wie die Linux-Version.
+- Statt „Load“ zeigt sie Uptime, Prozesse und Threads, denn Windows kennt keinen Load Average. Statt Swap zeigt sie die Auslagerungsdatei.
+- Geschützte Systemprozesse zeigen ohne Administratorrechte 0 % CPU und 0 % RAM.
+- Einstellungen liegen in `%APPDATA%\minimon.conf`, die Optionen öffnest du mit `-h`.
+- **Noch nicht auf echtem Windows getestet** (nur unter Wine), daher der Zusatz `_test`.
 
 ## Anzeige
 - CPU gesamt, ein Mini-Balken pro Kern, RAM und Swap
@@ -57,6 +66,7 @@ Benötigt: `gcc`, `make`, `pkg-config` sowie die Entwicklerpakete von libX11 und
 ```sh
 make                  # Binary: build/minimon
 ./build-appimage.sh   # AppImage; appimagetool muss im PATH oder unter ./tools/appimagetool liegen
+make windows          # Windows-EXE (Cross-Compiler mingw-w64 nötig, Arch: mingw-w64-gcc)
 ```
 
 ## Kompatibilität

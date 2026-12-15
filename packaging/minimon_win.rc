@@ -1,0 +1,26 @@
+#include <winver.h>
+1 ICON "minimon.ico"
+1 VERSIONINFO
+FILEVERSION 0,7,0,0
+PRODUCTVERSION 0,7,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "AlexZ1402"
+      VALUE "FileDescription", "MiniMon - tiny real-time system monitor"
+      VALUE "FileVersion", "0.7b"
+      VALUE "ProductName", "MiniMon"
+      VALUE "ProductVersion", "0.7b"
+      VALUE "LegalCopyright", "MIT License"
+      VALUE "OriginalFilename", "MiniMon.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
